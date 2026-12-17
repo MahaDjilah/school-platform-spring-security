@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="page">
+    <section class="panel">
+        <h1>Welcome to SuccessCorner</h1>
+        <p class="lead">At SuccessCorner, we are committed to shaping the future by providing a nurturing
+           environment where students can learn, grow, and excel. With a legacy of academic excellence
+           and a passion for innovation, our school is dedicated to empowering students to become
+           confident, compassionate, and capable leaders of tomorrow.</p>
+        <div class="cards3">
+            <div class="mini"><strong>Students</strong><span>Learn at your own pace.</span></div>
+            <div class="mini"><strong>Teachers</strong><span>Share courses and files easily.</span></div>
+            <div class="mini"><strong>Community</strong><span>Reach us anytime with a message.</span></div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

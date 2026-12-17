@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="admin-body">
+<div class="shell">
+    <div th:replace="~{fragments :: sidebar}"></div>
+
+    <section class="content">
+        <h1>Dashboard</h1>
+        <p class="lead">Welcome back, <strong th:text="${displayName}">admin</strong>.</p>
+
+        <div class="stats">
+            <a class="stat" th:href="@{/admin/students}">
+                <span class="num" th:text="${students}">0</span>
+                <span>Students</span>
+                <small>Manage students &rarr;</small>
+            </a>
+            <a class="stat" th:href="@{/admin/teachers}">
+                <span class="num" th:text="${teachers}">0</span>
+                <span>Teachers</span>
+                <small>Manage teachers &rarr;</small>
+            </a>
+            <a class="stat" th:href="@{/admin/messages}">
+                <span class="num" th:text="${messages}">0</span>
+                <span>Messages</span>
+                <small>Read messages &rarr;</small>
+            </a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

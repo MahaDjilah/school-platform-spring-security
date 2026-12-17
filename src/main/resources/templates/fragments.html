@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- nav bar -->
+<header th:fragment="navbar" class="topbar">
+    <a class="brand" th:href="@{/}">Success<span>Corner</span></a>
+
+    <nav class="menu">
+        <a th:href="@{/home}" th:classappend="${currentPath == '/home'} ? 'active'">Home</a>
+        <a th:href="@{/about}" th:classappend="${currentPath == '/about'} ? 'active'">About Us</a>
+        <a th:href="@{/courses}"
+           th:classappend="${#strings.startsWith(currentPath, '/courses')} ? 'active'">Courses</a>
+        <a th:href="@{/contact}"
+           th:classappend="${currentPath == '/contact'} ? 'active'">Contact Us</a>
+        <a th:if="${isAdmin}" th:href="@{/admin}" class="admin-link"
+           th:classappend="${#strings.startsWith(currentPath, '/admin')} ? 'active'">Admin Panel</a>
+    </nav>
+
+    <div class="auth">
+        <span class="hello" th:text="'Hi, ' + ${displayName}">Hi</span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn black">Log Out</button>
+        </form>
+    </div>
+</header>
+
+<!-- admin sidebar -->
+<aside th:fragment="sidebar" class="sidebar">
+    <a class="brand" th:href="@{/}">Success<span>Corner</span></a>
+    <div class="who">
+        <div class="avatar" th:text="${#strings.toUpperCase(#strings.substring(displayName, 0, 1))}">A</div>
+        <div><strong th:text="${displayName}">admin</strong><small>Administrator</small></div>
+    </div>
+
+    <nav>
+        <a th:href="@{/admin}" th:classappend="${currentPath == '/admin'} ? 'active'">Dashboard</a>
+        <a th:href="@{/admin/students}"
+           th:classappend="${currentPath == '/admin/students'} ? 'active'">Student Management</a>
+        <a th:href="@{/admin/teachers}"
+           th:classappend="${currentPath == '/admin/teachers'} ? 'active'">Teacher Management</a>
+        <a th:href="@{/admin/messages}"
+           th:classappend="${currentPath == '/admin/messages'} ? 'active'">Messages</a>
+        <a th:href="@{/courses}">Courses</a>
+        <a th:href="@{/home}">Back to site</a>
+    </nav>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn black full">Log Out</button>
+    </form>
+</aside>
+
+</body>
+</html>

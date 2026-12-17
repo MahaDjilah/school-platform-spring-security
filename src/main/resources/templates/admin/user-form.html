@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="admin-body">
+<div class="shell">
+    <div th:replace="~{fragments :: sidebar}"></div>
+
+    <section class="content">
+        <h1>Add / Edit User</h1>
+
+        <form th:action="@{/admin/users/save}" th:object="${user}" method="post" class="form card">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Username</label>
+            <input type="text" th:field="*{username}" placeholder="Username">
+            <span class="field-error" th:errors="*{username}"></span>
+
+            <label>Name</label>
+            <input type="text" th:field="*{name}" placeholder="Full name">
+            <span class="field-error" th:errors="*{name}"></span>
+
+            <label>Email</label>
+            <input type="text" th:field="*{email}" placeholder="Email">
+            <span class="field-error" th:errors="*{email}"></span>
+
+            <label>Password <small>(leave empty to keep the current one when editing)</small></label>
+            <input type="password" name="password" placeholder="Password" autocomplete="new-password">
+            <span class="field-error" th:errors="*{password}"></span>
+
+            <label>Age</label>
+            <input type="number" th:field="*{age}" placeholder="Age">
+            <span class="field-error" th:errors="*{age}"></span>
+
+            <label>Role</label>
+            <select th:field="*{role}">
+                <option value="ROLE_USER">USER</option>
+                <option value="ROLE_STUDENT">STUDENT</option>
+                <option value="ROLE_TEACHER">TEACHER</option>
+                <option value="ROLE_ADMIN">ADMIN</option>
+            </select>
+            <span class="field-error" th:errors="*{role}"></span>
+
+            <div class="row end">
+                <a class="btn outline"
+                   th:href="${user.role == 'ROLE_TEACHER'} ? @{/admin/teachers} : @{/admin/students}">Skip</a>
+                <button type="submit" class="btn black">Save</button>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

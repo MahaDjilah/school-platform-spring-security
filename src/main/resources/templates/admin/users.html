@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Users</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="admin-body">
+<div class="shell">
+    <div th:replace="~{fragments :: sidebar}"></div>
+
+    <section class="content">
+        <div class="head">
+            <h1 th:text="${title}">Users List</h1>
+
+            <a th:if="${currentPath == '/admin/students'}" class="btn black"
+               th:href="@{/admin/users/new(role='ROLE_STUDENT')}">+ Add Student</a>
+            <a th:if="${currentPath == '/admin/teachers'}" class="btn black"
+               th:href="@{/admin/users/new(role='ROLE_TEACHER')}">+ Add Teacher</a>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.id}"></td>
+                    <td th:text="${u.name}"></td>
+                    <td th:text="${u.email}"></td>
+                    <td th:text="${u.age}"></td>
+                    <td class="actions">
+                        <a class="btn small outline" th:href="@{/admin/users/{id}/edit(id=${u.id})}">Edit</a>
+                        <form th:action="@{/admin/users/{id}/delete(id=${u.id})}" method="post" class="inline"
+                              onsubmit="return confirm('Delete this user?');">
+                            <button type="submit" class="btn small danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(users)}"><td colspan="5" class="muted">Nothing here yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

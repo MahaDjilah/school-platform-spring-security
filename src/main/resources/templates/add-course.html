@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Courses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="page">
+    <section class="panel">
+        <h1>Add Courses</h1>
+        <p class="lead">Choose a file to share with the students.</p>
+
+        <p th:if="${error}" class="alert error" th:text="${error}"></p>
+
+        <form th:action="@{/courses/upload}" method="post" enctype="multipart/form-data" class="upload">
+            <input type="file" name="file" required>
+            <button type="submit" class="btn black">Upload</button>
+            <a class="btn outline" th:href="@{/courses}">Cancel</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

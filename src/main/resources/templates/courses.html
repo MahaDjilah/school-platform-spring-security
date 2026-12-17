@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Courses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="page">
+    <section class="panel">
+        <div class="head">
+            <div>
+                <h1>Courses</h1>
+                <p class="lead">Download the courses shared by the teachers.</p>
+            </div>
+            <a class="btn black" th:href="@{/courses/add}">+ Add Courses</a>
+        </div>
+
+        <p th:if="${info}" class="alert ok" th:text="${info}"></p>
+
+        <p th:if="${#lists.isEmpty(files)}" class="muted">No course uploaded yet.</p>
+        <ul class="files" th:unless="${#lists.isEmpty(files)}">
+            <li th:each="f : ${files}">
+                <span th:text="${f}">file.pdf</span>
+                <span class="row">
+                    <a class="btn small outline" th:href="@{/courses/download(name=${f})}">Download</a>
+                    <form th:if="${isTeacher or isAdmin}" th:action="@{/courses/delete}" method="post" class="inline"
+                          onsubmit="return confirm('Delete this file?');">
+                        <input type="hidden" name="name" th:value="${f}">
+                        <button type="submit" class="btn small danger">Delete</button>
+                    </form>
+                </span>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: navbar}"></div>
+
+<main class="page">
+    <section class="panel two-col">
+        <div>
+            <h1>Send us a message</h1>
+            <p class="lead">If you have any question or need more information about our school,
+               send us a message. It's our pleasure to help you.</p>
+            <ul class="info">
+                <li><strong>Address</strong> Algeria, Constantine</li>
+                <li><strong>Email</strong> SuccessCorner@gmail.com</li>
+            </ul>
+        </div>
+
+        <form th:action="@{/contact}" th:object="${msg}" method="post" class="form">
+            <p th:if="${param.sent}" class="alert ok">Your message has been sent. Thank you!</p>
+
+            <input type="text" th:field="*{name}" placeholder="Enter your name">
+            <span class="field-error" th:errors="*{name}"></span>
+
+            <input type="text" th:field="*{email}" placeholder="Enter your email">
+            <span class="field-error" th:errors="*{email}"></span>
+
+            <input type="text" th:field="*{phone}" placeholder="Enter your phone number">
+
+            <textarea th:field="*{message}" rows="5" placeholder="Enter your message"></textarea>
+            <span class="field-error" th:errors="*{message}"></span>
+
+            <button type="submit" class="btn black full">Send</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
